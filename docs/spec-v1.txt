@@ -1,0 +1,229 @@
+這份 Spec 我會正式定名為：
+
+**SLO-Spark: Latency-Aware Verification Budget Allocation for Parallel Speculative Decoding**
+
+研究定位：**COMS 4776 Category 2 — Exploratory Research**
+
+核心研究問題：
+
+> Can per-request latency feedback improve SLO attainment in DSpark's confidence-based verification scheduling, without significantly sacrificing aggregate throughput?
+
+我會做一個重要的範圍限制：**第一版保留 DSpark 原本決定的總 verification budget，只改變不同 requests 之間的分配方式。**
+
+這樣我們才能清楚測量：改善究竟來自新的分配演算法，還是單純增加了 GPU computation。
+
+實作重點是 vLLM 的 `AdaptiveVerificationManager` 和 `assign_draft_token_budget`，保留原有 DSpark Drafter、Target Model 和 rejection sampling 路徑。官方實作確實有這些介面，而且已經支援以 prefix survival score 進行全域分配。
+
+[image](https://www.google.com/s2/favicons?domain=https://docs.vllm.ai\&sz=32)
+
+vLLM+1
+
+
+
+下面這份 Spec 會把我們**要做的研究**和**只有實驗成功後才能宣稱的成果**分開。
+
+下載完整 SLO-Spark Research Spec v1（Markdown）⁠
+
+這份是完整的 engineering/research specification，包含演算法公式、實驗設計、正確性測試、baseline、ablation、預期圖表和實作時間表。
+
+以下是精簡但可以直接作為 project proposal 基礎的英文版本。
+
+# SLO-Spark: Latency-Aware Verification Scheduling for Parallel Speculative Decoding
+
+**Course:** COMS 4776 — Neural Networks and Deep Learning\
+**Project Type:** Category 2 — Exploratory Research\
+**Base Method:** DSpark (2026)\
+**Target:** Qwen3-4B with pretrained DSpark, Block Size 7
+
+## 1. Motivation
+
+Speculative decoding accelerates large language model inference by generating candidate tokens with a lightweight drafter and verifying them using the target model.
+
+DSpark extends this approach with semi-autoregressive parallel drafting and confidence-scheduled verification. Its scheduler allocates a limited number of verification slots across requests based on estimated token survival probabilities and profiled GPU execution costs.
+
+This design primarily optimizes aggregate throughput. However, in heterogeneous serving workloads, requests with lower draft acceptance probabilities may receive fewer opportunities for speculative acceleration, potentially leading to unequal request-level latency.
+
+We investigate whether per-request latency feedback can improve verification-budget allocation while retaining the efficiency of DSpark's existing serving pipeline.
+
+## 2. Research Question
+
+**Can a latency-aware verification scheduler improve request-level SLO attainment and tail latency under heterogeneous workloads without significantly reducing aggregate LLM serving throughput?**
+
+We investigate three hypotheses:
+
+- **H1:** DSpark's confidence-based allocation can produce uneven speculative acceleration across heterogeneous requests.
+- **H2:** Per-request latency-aware allocation can improve SLO attainment and reduce tail latency.
+- **H3:** Such improvements may be achievable with a small aggregate throughput penalty in suitable load regimes.
+
+These hypotheses will be evaluated empirically rather than assumed.
+
+## 3. Proposed Method
+
+### 3.1 Original DSpark Allocation
+
+For request (r), let (c\_{r,j}) denote the predicted conditional acceptance probability of draft position (j).
+
+Its cumulative survival probability is:
+
+[\
+s\_{r,j}=\prod\_{i=1}^{j}c\_{r,i}\
+]
+
+DSpark ranks candidate draft slots by survival probability and selects the most promising prefixes within a global verification budget (B).
+
+### 3.2 SLO-Aware Allocation
+
+We introduce a nonnegative per-request priority parameter (\lambda_r), updated using previously observed token-delivery latency.
+
+Let (\overline{g}\_{r,t}) represent the exponentially smoothed token-delivery gap of request (r), and (L_r) its latency target.
+
+We use a bounded feedback update:
+
+[\
+\lambda\_{r,t+1} =\
+\operatorname{clip}\left(\
+\lambda\_{r,t}+\
+\eta\left(\frac{\overline{g}*{r,t}}{L_r}-1\right),*\
+*0,\lambda*{\max}\
+\right)\
+]
+
+The priority of each draft slot becomes:
+
+[\
+\tilde{s}*{r,j}=(1+\lambda*{r,t})s\_{r,j}\
+]
+
+For a fixed global verification budget (B), our allocation solves:
+
+[\
+\max\_{{q_r}}\
+\sum_r(1+\lambda\_{r,t})\
+\sum\_{j=1}^{q_r}s\_{r,j}\
+]
+
+subject to:
+
+[\
+\sum_r q_r=B,\qquad 0\leq q_r\leq K\
+]
+
+Because weighted survival scores remain non-increasing within each request, global top-(B) selection continues to produce contiguous verification prefixes.
+
+**Important design choice:** We preserve the original DSpark global budget (B) in the initial implementation. Only the distribution of verification slots changes. This isolates our scheduling policy from changes in total verification computation.
+
+The pretrained drafter, target model, and rejection-sampling algorithm remain unchanged.
+
+## 4. Implementation
+
+We will modify the vLLM adaptive verification path to support:
+
+1. Per-request latency feedback and bounded priority state.
+2. Weighted prefix-survival ranking.
+3. Verification-budget allocation using the original total budget.
+4. Per-request scheduling instrumentation and performance tracing.
+
+The implementation must avoid unnecessary CPU–GPU synchronization and preserve DSpark's lossless verification semantics.
+
+Primary integration targets include `AdaptiveVerificationManager` and the draft-budget assignment path in vLLM V1.
+
+## 5. Experimental Setup
+
+**Hardware:** Single NVIDIA H100 80 GB GPU (preferred), subject to compatible adaptive verification backend support.
+
+**Models:** Qwen3-4B target model and pretrained DSpark Block-7 drafter.
+
+**Workloads:** Coding (HumanEval or MBPP), mathematical reasoning (GSM8K), and conversation (MT-Bench).
+
+**Configurations:** Concurrency 4, 8, 16, and optionally 32; controlled request arrivals; uniform and heterogeneous SLO targets.
+
+### Baselines
+
+| Method                 | Description                     |
+| ---------------------- | ------------------------------- |
+| Autoregressive         | No speculative decoding         |
+| DSpark                 | Original adaptive verification  |
+| Static Weighted DSpark | Fixed per-request priority      |
+| SLO-Spark              | Adaptive latency-aware priority |
+
+### Primary Metrics
+
+- SLO goodput (SLO-compliant completed requests/sec)
+- SLO attainment rate
+- P50 / P95 request-level TPOT
+- Aggregate output throughput
+- Per-request verification budget allocation
+
+### Diagnostic Metrics
+
+- Draft acceptance length
+- Scheduling/controller overhead
+- GPU verification latency
+- Per-workload latency distribution
+- Request-level SLO violations
+
+## 6. Ablation Studies
+
+We will investigate the effect of:
+
+- Disabling latency feedback.
+- Changing feedback smoothing and update step size.
+- Limiting the maximum priority multiplier.
+- Evaluating homogeneous versus heterogeneous workloads.
+
+All methods will use identical model weights, hardware, inference settings, request sets, and arrival schedules.
+
+## 7. Expected Results
+
+Our primary objective is to determine whether latency-aware allocation can improve SLO goodput while preserving most of DSpark's aggregate throughput.
+
+An illustrative success target is a measurable improvement in SLO goodput, with no more than approximately 5–10% aggregate throughput loss.
+
+These figures are **evaluation targets, not expected or measured results**.
+
+We will also analyze negative outcomes, including cases where additional verification assigned to low-confidence requests increases shared GPU execution time without improving their token-delivery latency.
+
+## 8. Contributions
+
+This project aims to contribute:
+
+1. A lightweight, SLO-aware verification-slot allocation policy integrated with DSpark.
+2. A controlled experimental study of request-level speculative acceleration and latency fairness.
+3. An analysis of the throughput–SLO trade-off under heterogeneous LLM serving workloads.
+
+Unlike previous work on SLO-aware speculative decoding, our investigation focuses specifically on modifying DSpark's confidence-ranked allocation while retaining its existing total verification budget and decoding architecture. We do not claim SLO-aware speculative decoding itself is novel.
+
+## 9. References
+
+- DSpark: *Confidence-Scheduled Speculative Decoding with Semi-Autoregressive Generation*, 2026. [https://arxiv.org/abs/2607.05147](https://arxiv.org/abs/2607.05147)
+- vLLM: *Adaptive Verification in vLLM*, August 2026. [https://vllm.ai/blog/2026-08-14-dspark-adaptive-verification](https://vllm.ai/blog/2026-08-14-dspark-adaptive-verification)
+- AdaServe: *Accelerating Multi-SLO LLM Serving with SLO-Customized Speculative Decoding*, EuroSys 2026.
+- ForeSpark: *Joint Draft and Verification Budget Scheduling for Parallel Speculative Decoding*, 2026. [https://arxiv.org/abs/2611.13442](https://arxiv.org/abs/2611.13442)
+
+## **執行前必須確認的三件事**
+
+**1. 單卡相容性**
+
+Runpod H100 80 GB 是我對這個題目的優先選擇，但 vLLM adaptive verification 需要支援 device-decided query lengths 的 attention backend 和合適的 CUDA Graph。**不能只因為有 H100 就假設一定能跑。**&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://docs.vllm.ai\&sz=32)
+
+vLLM
+
+
+
+**2. 第一個實驗應先證明問題存在**
+
+先用原版 DSpark 分析各 workload 的 verification allocation、accepted length 和 TPOT。若不存在明顯的不均衡，不能硬把它包裝成「我們修復了 starvation」。
+
+**3. 評估不能只有 throughput**
+
+這個 Project 最重要的不是比 DSpark 多產生多少 tokens，而是 **SLO goodput、per-workload tail latency，以及付出的 throughput cost**。至少需要與原版 DSpark、Static Weighting 做公平比較。
+
+我建議把這份 spec 視為 **v1 frozen scope**，先不要加入 KV-aware cost model、EMA confidence recalibration、Triton kernel fusion 等其他功能。
+
+**第一個工程里程碑就是：在 Runpod 單卡成功跑通 DSpark adaptive verification，並確認我們能修改每個 request 的 verification-slot priority。** 如果這一步成功，後面的演算法與實驗才有可靠的基礎。
+
+課程要求最後提交 4–6 頁左右的 NeurIPS-style report 與重現程式碼。這份 spec 可以直接成為報告的 Introduction、Method 和 Experimental Setup 草稿；真正的 Results 和 Conclusion 必須等我們實測。
+
+project_handout (3).pdf

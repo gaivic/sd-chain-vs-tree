@@ -1,0 +1,39 @@
+# SLO-Spark
+Latency-Aware Verification Budget Allocation for Parallel Speculative Decoding.
+COMS 4776 Category 2 exploratory research.
+
+## Status
+Initial CPU reference and project setup. No GPU benchmark, vLLM patch, or
+performance claim yet. The frozen proposal is in `docs/spec-v1.txt`.
+
+## Quick start
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -e .
+python -m unittest discover -s tests -v
+python examples/smoke.py
+```
+The smoke output is synthetic and is not evidence of latency improvement.
+
+## Scope
+Keep DSpark's original total draft-verification budget B and change only its
+allocation. Keep drafter, target and rejection sampling unchanged. The CPU
+allocator uses weighted prefix survival and deterministic ties. It supports
+ragged capacities and validates exact budget feasibility. Zero priorities give
+the confidence-only reference baseline; fixed priorities give static weighting.
+
+## Next milestone
+See `docs/integration.md`: verify Qwen3-4B / pretrained Block-7 drafter /
+single H100 backend compatibility before renting a GPU. Do not substitute
+non-adaptive speculation and label it DSpark adaptive verification.
+
+## Experiment plan
+Four arms: autoregressive, original DSpark, static weighting, feedback weighting.
+Concurrency 4/8/16 (optional 32), coding/math/conversation, identical arrival
+schedule, weights, decoding settings and SLO assignments. Start by checking H1.
+Report completed compliant requests / measurement duration, attainment,
+request TPOT p50/p95, output tokens / duration, allocation, accepted length,
+controller overhead and GPU verification latency. Track failures and censored
+requests explicitly. Freeze SLOs before evaluation and separate tuning traffic.
+A 5–10% throughput loss ceiling is a target, not a measured result.
