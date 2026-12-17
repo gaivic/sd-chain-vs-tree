@@ -7,6 +7,7 @@ isolated environment with that experimental vLLM checkout installed.
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import time
 
@@ -82,6 +83,12 @@ def main():
         raise RuntimeError('imported vLLM is not from the checked checkout')
     if not torch.cuda.is_available():
         raise RuntimeError('CUDA unavailable')
+    # Reuse pinned cached snapshots, including the custom drafter architecture.
+    hub = Path(os.environ.get('HF_HOME', '/workspace/hf_cache')) / 'hub'
+    for obj in [config] + ([config['speculative_config']] if args.arm != 'ar' else []):
+        snapshot = hub / ('models--' + obj['model'].replace('/', '--')) / 'snapshots' / obj['revision']
+        if snapshot.exists():
+            obj['model'] = str(snapshot)
     engine = LLM(**config)
     tokenizer = engine.get_tokenizer()
     prompts = [tokenizer.apply_chat_template([{'role': 'user', 'content': p}],
