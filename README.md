@@ -37,3 +37,9 @@ request TPOT p50/p95, output tokens / duration, allocation, accepted length,
 controller overhead and GPU verification latency. Track failures and censored
 requests explicitly. Freeze SLOs before evaluation and separate tuning traffic.
 A 5–10% throughput loss ceiling is a target, not a measured result.
+## Mini-Tree prototype
+
+The independent Mini-Tree correctness prototype is documented in
+[docs/minitree-v0.md](docs/minitree-v0.md). It includes a single-fork builder,
+greedy verification, Qwen3 tree attention and KV path compaction tests. It is
+not yet a pretrained DSpark integration or a vLLM serving backend.

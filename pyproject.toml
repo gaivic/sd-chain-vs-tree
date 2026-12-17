@@ -9,5 +9,8 @@ description = "CPU reference for fixed-budget latency-aware verification schedul
 requires-python = ">=3.10"
 dependencies = []
 
+[project.optional-dependencies]
+minitree = ["torch>=2.5", "transformers==4.57.6"]
+
 [tool.setuptools.packages.find]
 where = ["src"]

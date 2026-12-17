@@ -1,0 +1,616 @@
+{
+  "kind": "synthetic_correctness_only",
+  "seed": 4776,
+  "torch": "2.16.0",
+  "transformers": "4.57.6",
+  "target": "random tiny Qwen3",
+  "drafter": "synthetic Markov head",
+  "runs": {
+    "chain": {
+      "config": {
+        "depth": 7,
+        "node_budget": 8,
+        "branch": false,
+        "confidence_threshold": 0.5,
+        "max_logprob_gap": 1.0,
+        "force_fork_depth": null
+      },
+      "tokens": [
+        29,
+        6,
+        30,
+        13,
+        12,
+        7,
+        28,
+        16,
+        6,
+        30,
+        13,
+        12,
+        7,
+        1,
+        28,
+        16,
+        6,
+        30,
+        13,
+        12,
+        7,
+        1,
+        17,
+        16,
+        3,
+        1,
+        28,
+        16,
+        3,
+        1,
+        28,
+        16
+      ],
+      "matches_autoregressive": true,
+      "steps": [
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 8,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 8,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 8,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 8,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 8,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 8,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 8,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 8,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 8,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 8,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 8,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 8,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 8,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 8,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 8,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 8,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 8,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 8,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 8,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 8,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 8,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 8,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 8,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 8,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 8,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 8,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 8,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 8,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 8,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 8,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 8,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 8,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        }
+      ]
+    },
+    "minitree": {
+      "config": {
+        "depth": 7,
+        "node_budget": 8,
+        "branch": true,
+        "confidence_threshold": 0.5,
+        "max_logprob_gap": 1.0,
+        "force_fork_depth": 2
+      },
+      "tokens": [
+        29,
+        6,
+        30,
+        13,
+        12,
+        7,
+        28,
+        16,
+        6,
+        30,
+        13,
+        12,
+        7,
+        1,
+        28,
+        16,
+        6,
+        30,
+        13,
+        12,
+        7,
+        1,
+        17,
+        16,
+        3,
+        1,
+        28,
+        16,
+        3,
+        1,
+        28,
+        16
+      ],
+      "matches_autoregressive": true,
+      "steps": [
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 14,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 14,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 14,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 14,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 14,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 14,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 14,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 14,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 14,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 14,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 14,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 14,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 14,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 14,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 14,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 14,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 14,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 14,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 14,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 14,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 14,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 14,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 14,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 14,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 14,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 14,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 14,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 14,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 14,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 14,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 14,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        },
+        {
+          "verify_nodes": 8,
+          "proposed_nodes": 14,
+          "accepted_draft_tokens": 0,
+          "cache_nodes": [
+            0
+          ]
+        }
+      ]
+    }
+  }
+}
