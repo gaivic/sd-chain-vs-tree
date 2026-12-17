@@ -22,5 +22,5 @@ jobs:
           python-version: '3.11'
       - run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
       - run: python -m pip install -e '.[minitree]'
-      - run: python -m unittest discover -s tests -v
+      - run: python scripts/check_local.py
       - run: python examples/minitree_smoke.py

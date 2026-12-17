@@ -1,0 +1,40 @@
+{
+  "kind": "offline_gpu_smoke_plan",
+  "executes_gpu": false,
+  "expected_vllm_base_commit": "895e7863aac1997fd2f9354efe7083f80dfd2609",
+  "arm": "pctree",
+  "batch_size": 8,
+  "engine": {
+    "model": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "dtype": "bfloat16",
+    "tensor_parallel_size": 1,
+    "attention_config": {
+      "backend": "TRITON_ATTN"
+    },
+    "max_model_len": 2048,
+    "max_num_seqs": 8,
+    "gpu_memory_utilization": 0.75,
+    "enable_prefix_caching": false,
+    "enforce_eager": true,
+    "disable_log_stats": false,
+    "speculative_config": {
+      "method": "dspark",
+      "model": "deepseek-ai/dspark_qwen3_4b_block7",
+      "revision": "3457dff1417cb84927f6098a5fcb7cee85c934b7",
+      "enable_adaptive_verification": false,
+      "dspark_tree_num_drafts": 31,
+      "dspark_tree_beam_widths": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    }
+  },
+  "prompt_count": 8,
+  "max_tokens": 64,
+  "not_serving_concurrency_benchmark": true
+}

@@ -1,0 +1,16 @@
+{
+  "scope": "local_cpu_only_no_real_dspark_weights_no_vllm_runtime",
+  "python": "3.11.9",
+  "dependencies": {
+    "torch": "2.16.0",
+    "transformers": "4.57.6"
+  },
+  "tests_run": 25,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "successful": true,
+  "gpu_used": false,
+  "real_weight_integration_validated": false,
+  "vllm_serving_validated": false
+}

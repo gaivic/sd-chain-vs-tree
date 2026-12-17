@@ -1,0 +1,16 @@
+{
+  "repository": "https://github.com/KeyanHu-git/vllm",
+  "commit": "895e7863aac1997fd2f9354efe7083f80dfd2609",
+  "pr": "https://github.com/vllm-project/vllm/pull/73224",
+  "gpu_validated": false,
+  "files": {
+    "vllm/v1/worker/gpu/spec_decode/dspark/config.py": {
+      "original_sha256": "78808e610b4aeddcc9fed81bab69bd5eb1c42008b8d49fdf857b165fee1de6bc",
+      "patched_sha256": "960a80698bc5998f4a208b6792d2220ad410e0967ae8aecd8fb5f633a318c4e2"
+    },
+    "vllm/v1/worker/gpu/spec_decode/dspark/tree_builder.py": {
+      "original_sha256": "fd3df40ade1a5e8f90c54c3fe2ee5729630991e380ab22a9454c8eecd4dda4ba",
+      "patched_sha256": "c60582fdb5e6fd0804c0856061c622747cd09fa9701ac075fc98f72bf468f6f2"
+    }
+  }
+}

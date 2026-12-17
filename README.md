@@ -3,8 +3,12 @@ Latency-Aware Verification Budget Allocation for Parallel Speculative Decoding.
 COMS 4776 Category 2 exploratory research.
 
 ## Status
-Initial CPU reference and project setup. No GPU benchmark, vLLM patch, or
-performance claim yet. The frozen proposal is in `docs/spec-v1.txt`.
+The full PCTree CPU reference and pinned experimental vLLM builder patch are
+available in [docs/pctree-local.md](docs/pctree-local.md). GPU kernels,
+real-weight tree integration and serving performance remain unvalidated.
+
+The original fixed-budget SLO allocator remains a CPU reference without
+performance claims. Its frozen proposal is in `docs/spec-v1.txt`.
 
 ## Quick start
 ```sh

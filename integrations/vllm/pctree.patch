@@ -1,0 +1,92 @@
+--- a/vllm/v1/worker/gpu/spec_decode/dspark/config.py
++++ b/vllm/v1/worker/gpu/spec_decode/dspark/config.py
+@@ -27,40 +27,25 @@
+     *,
+     max_parents: int | None = None,
+ ) -> tuple[tuple[int, int, int, int, int], ...]:
+-    """Return `(step_idx, n_par, k_ch, pool_off, next_beam)` per depth."""
+-    if not beam_widths or any(
+-        not isinstance(w, int) or isinstance(w, bool) or w < 1 for w in beam_widths
+-    ):
+-        raise ValueError(
+-            f"beam_widths must contain positive integers, got {beam_widths!r}."
+-        )
+-    widths = [int(w) for w in beam_widths]
+-    fanouts = [
+-        min(w, 5 if d == 0 else (4 if d == 1 else 3)) for d, w in enumerate(widths)
+-    ]
+-    fanouts.append(min(widths[-1], 2))
+-    specs: list[tuple[int, int, int, int, int]] = []
++    """PCTree: k children per parent, k frontier nodes at every depth.
++
++    This research fork interprets uniform beam_widths as fixed k.
++    max_parents is intentionally not used: final verification budget N must
++    not change the paper's candidate expansion. Root is excluded from the pool.
++    """
++    if not beam_widths or any(type(w) is not int or not 1 <= w <= 5 for w in beam_widths):
++        raise ValueError("PCTree fork requires integer k in 1..5")
++    k = beam_widths[0]
++    if any(w != k for w in beam_widths):
++        raise ValueError("PCTree fork requires uniform beam widths")
++    specs = []
+     pool_off = 0
+-    prev_beam = 1
+-    for step_idx, k_ch in enumerate(fanouts):
+-        n_par = 1 if step_idx == 0 else prev_beam
+-        if step_idx < len(widths):
+-            raw_next = widths[step_idx]
+-            raw_par = 1 if step_idx == 0 else widths[step_idx - 1]
+-            if raw_next > raw_par * k_ch:
+-                raise ValueError(
+-                    f"dspark_tree_beam_widths[{step_idx}]={raw_next} exceeds "
+-                    f"{raw_par} * {k_ch} at depth {step_idx}"
+-                )
+-            next_beam = min(
+-                raw_next if max_parents is None else min(raw_next, max_parents),
+-                n_par * k_ch,
+-            )
+-        else:
+-            next_beam = 0
+-        specs.append((step_idx, n_par, k_ch, pool_off, next_beam))
+-        pool_off += n_par * k_ch
+-        prev_beam = next_beam
++    depth = len(beam_widths) + 1
++    for step_idx in range(depth):
++        n_par = 1 if step_idx == 0 else k
++        next_beam = k if step_idx + 1 < depth else 0
++        specs.append((step_idx, n_par, k, pool_off, next_beam))
++        pool_off += n_par * k
+     return tuple(specs)
+ 
+ 
+@@ -265,7 +250,7 @@
+                     f"got {len(beam_widths)} ({beam_widths})."
+                 )
+         else:
+-            beam_widths = tuple(3 if i < 2 else 2 for i in range(k_pred - 1))
++            beam_widths = tuple(4 for _ in range(k_pred - 1))
+ 
+         if any(w > MAX_TREE_DRAFTS for w in beam_widths):
+             raise ValueError(
+--- a/vllm/v1/worker/gpu/spec_decode/dspark/tree_builder.py
++++ b/vllm/v1/worker/gpu/spec_decode/dspark/tree_builder.py
+@@ -249,7 +249,8 @@
+         if base_step is not None
+         else logits.float()
+     )
+-    top_logits, topi = torch.topk(row_fp32, k, dim=-1)
++    topi = torch.argsort(row_fp32, dim=-1, descending=True, stable=True)[..., :k]
++    top_logits = torch.gather(row_fp32, -1, topi)
+     row_max = row_fp32.amax(dim=-1, keepdim=True)
+     finite_max = torch.isfinite(row_max)
+     safe_max = torch.where(finite_max, row_max, torch.zeros_like(row_max))
+@@ -356,7 +357,8 @@
+                     .expand(B, -1)
+                 )
+             else:
+-                sel_v, sel_i = torch.topk(cand_lp, next_beam, dim=-1)
++                sel_i = torch.argsort(cand_lp, dim=-1, descending=True, stable=True)[:, :next_beam]
++                sel_v = torch.gather(cand_lp, 1, sel_i)
+                 beam_toks = torch.gather(cand_tok, 1, sel_i)
+                 beam_lp = sel_v
+                 beam_pidx = pool_off + sel_i

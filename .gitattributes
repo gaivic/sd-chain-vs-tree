@@ -1,0 +1,2 @@
+# Unified diff files encode empty context lines with one leading space.
+integrations/vllm/*.patch whitespace=-blank-at-eol

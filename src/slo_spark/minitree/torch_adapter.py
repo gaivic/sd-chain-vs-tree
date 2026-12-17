@@ -15,7 +15,7 @@ class DSparkScorer:
     supported. Real checkpoint integration remains a separate acceptance gate.
     """
 
-    def __init__(self, model, base_logits, hidden, *, confidence_head=False):
+    def __init__(self, model, base_logits, hidden, *, confidence_head=False, top_k=2):
         if getattr(model, "has_recurrent_markov_head", False):
             raise NotImplementedError("recurrent heads need per-branch state")
         if getattr(model, "draft_id_to_target_id", None) is not None:
@@ -24,8 +24,11 @@ class DSparkScorer:
             raise ValueError("expected matching [K,V] and [K,H] tensors")
         if base_logits.device != hidden.device:
             raise ValueError("backbone tensors must share a device")
+        if type(top_k) is not int or not 1 <= top_k <= base_logits.shape[-1]:
+            raise ValueError("top_k must be an integer within the vocabulary")
         self.model, self.base_logits, self.hidden = model, base_logits, hidden
         self.confidence_head = confidence_head
+        self.top_k = top_k
 
     @torch.inference_mode()
     def __call__(self, depth, parent_tokens):
@@ -39,7 +42,7 @@ class DSparkScorer:
             logits = transform(logits)
         logprobs = logits.float().log_softmax(-1)
         # Stable ties choose the lowest token ID, matching torch.argmax.
-        ids = torch.argsort(logprobs, dim=-1, descending=True, stable=True)[:, :2]
+        ids = torch.argsort(logprobs, dim=-1, descending=True, stable=True)[:, :self.top_k]
         values = logprobs.gather(-1, ids).cpu().tolist()
         ids = ids.cpu().tolist()
         confidence = [None] * len(parent_tokens)
