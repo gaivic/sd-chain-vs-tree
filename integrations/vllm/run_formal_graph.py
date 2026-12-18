@@ -3,7 +3,7 @@ import argparse,json,os,subprocess,time,datetime,hashlib
 from pathlib import Path
 p=argparse.ArgumentParser();p.add_argument('--execute',action='store_true');p.add_argument('--root',type=Path,default=Path.cwd());p.add_argument('--wait-pid',type=int);a=p.parse_args()
 root=a.root.resolve();out=root/'run/h100-graph-v2';out.mkdir(parents=True,exist_ok=True)
-py='/workspace/slo-spark/.venv/bin/python';deadline=datetime.datetime.fromisoformat('2026-12-18T07:16:00+00:00').timestamp()
+py='/workspace/slo-spark/.venv/bin/python';deadline=datetime.datetime.fromisoformat('2026-12-18T13:00:00+00:00').timestamp()
 env=os.environ.copy();env.update(PYTHONPATH=str(root/'vllm')+':'+str(root/'src'),HF_HOME='/workspace/hf_cache',HF_HUB_OFFLINE='1',OMP_NUM_THREADS='8',PYTHONUNBUFFERED='1',VLLM_NO_USAGE_STATS='1',VLLM_BATCH_INVARIANT='0',SLO_COMPONENT_PROFILE='0')
 for key in ['PCTREE_TRACE_FILE','SLO_LOGIT_TRACE_FILE','SLO_PROFILE_EVENTS']:env.pop(key,None)
 jobs=[]
@@ -27,17 +27,23 @@ for context in [512,2048,8192,16384]:
 # Profiling kept separate; component coverage requires manual trace validation.
 for arm,n in [('chain',8),('pctree',8),('pctree',32)]:
  for c in [1,8,16,32]:add(f'exp2-profile-{arm}{n}-c{c}',arm,n,[c],reps=1,tokens=32,corpus=False,profile=True)
-manifest=dict(status='plan',jobs=jobs,remaining_engineering=['Exp3B matched-prefix verification microbenchmark','Graph replay component attribution validation','AR equivalence investigation remains correctness limitation'],hard_stop_utc='2026-12-18T07:16:00Z')
+manifest=dict(status='plan',jobs=jobs,remaining_engineering=['Exp3B matched-prefix verification microbenchmark','Graph replay component attribution validation','AR equivalence investigation remains correctness limitation'],hard_stop_utc='2026-12-18T13:00:00Z')
 state=out/'formal-state.json'
 def save():
  tmp=state.with_suffix('.tmp');tmp.write_text(json.dumps(manifest,indent=2));tmp.replace(state)
 if not a.execute:print(json.dumps(manifest,indent=2));raise SystemExit
-save()
 if a.wait_pid:
  while Path(f'/proc/{a.wait_pid}/stat').exists():
   if Path(f'/proc/{a.wait_pid}/stat').read_text().split()[2]=='Z':break
   if time.time()>deadline-600:manifest['status']='deadline_pending';save();raise SystemExit
   time.sleep(5)
+if state.exists():
+ prior=json.loads(state.read_text())
+ (out/('formal-state-before-resume-'+str(int(time.time()))+'.json')).write_text(json.dumps(prior,indent=2))
+ for job in jobs:
+  old=next((x for x in prior['jobs'] if x['label']==job['label']),None)
+  if old and old['status'] in ['complete','previous_complete']:job.update(old)
+save()
 gate=json.loads((out/'tree8-gate.json').read_text());log=(out/'tree8-gate.log').read_text()
 assert gate['status']=='complete' and len(gate['runs'])==2
 assert 'Graph capturing finished' in log and 'Capturing dspark CUDA graphs (FULL)' in log
