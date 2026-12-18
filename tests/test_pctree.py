@@ -47,7 +47,7 @@ class PCTreeTests(unittest.TestCase):
             table = [[[rng.uniform(0.1, 2) for _ in range(v)] for _ in range(v)] for _ in range(depth)]
             def score(d, ps):
                 return [distribution(table[d - 1][p]) for p in ps]
-            for budget in (1, 2, 8, 16, 32, 200):
+            for budget in (1, 2, 8, 16, 24, 32, 200):
                 tree = build_pctree(3, score, PCTreeConfig(depth, k, budget))
                 got = {tuple(tree.nodes[j].token for j in tree.path(i)[1:]) for i in range(len(tree.nodes))}
                 self.assertEqual(got, independent_oracle(3, table, depth, k, budget), (case, budget))

@@ -16,6 +16,8 @@ def main():
     p.add_argument('--checkout',type=Path,required=True)
     p.add_argument('--output',type=Path,required=True)
     p.add_argument('--execute',action='store_true')
+    p.add_argument('--nodes',type=int,nargs='+',choices=[8,16,24,32],default=[8,16,32])
+    p.add_argument('--batches',type=int,nargs='+',choices=[1,4,8,16],default=[1,4,8,16])
     a=p.parse_args()
     if not a.execute: print('Plan only'); return
     if a.output.exists():raise ValueError('new output required')
@@ -26,8 +28,8 @@ def main():
     torch.manual_seed(4776);torch.backends.cuda.matmul.allow_tf32=False
     device='cuda';dtype=torch.bfloat16;hq,hkv,dim,page=32,8,128,16
     report=[]
-    for batch in [1,4,8,16]:
-        for nodes in [8,16,32]:
+    for batch in a.batches:
+        for nodes in a.nodes:
             rng=random.Random(1000+batch*100+nodes)
             prefix=[(0,1,15,16,31,63,127,255)[i%8] for i in range(batch)]
             parents=[];masks=[];paths=[]

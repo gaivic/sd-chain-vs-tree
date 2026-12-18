@@ -1,0 +1,11 @@
+[
+  {
+    "batch": 1,
+    "nodes": 24,
+    "vocab": 151936,
+    "dtype": "bfloat16",
+    "tokens_equal": true,
+    "parents_equal": true,
+    "valid_parent_order": true
+  }
+]

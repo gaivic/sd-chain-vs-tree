@@ -1,0 +1,807 @@
+{
+  "kind": "acceptance_only_oracle",
+  "matched_prefixes": 155,
+  "excluded_root_mismatch": [],
+  "unique_prompts": 32,
+  "common_first8_prefixes": 151,
+  "eos_affected_prefixes": 0,
+  "eos_token_ids": [
+    151645,
+    151643
+  ],
+  "smallest_best_tree_budget": {
+    "8": 95,
+    "16": 27,
+    "24": 25,
+    "32": 8
+  },
+  "per_offset_mean": {
+    "0": {
+      "chain": 5.0625,
+      "pctree8": 5.0625,
+      "pctree16": 5.65625,
+      "pctree24": 5.8125,
+      "pctree32": 5.90625
+    },
+    "16": {
+      "chain": 4.09375,
+      "pctree8": 4.28125,
+      "pctree16": 4.6875,
+      "pctree24": 5.1875,
+      "pctree32": 5.28125
+    },
+    "32": {
+      "chain": 3.59375,
+      "pctree8": 3.65625,
+      "pctree16": 4.34375,
+      "pctree24": 4.71875,
+      "pctree32": 4.78125
+    },
+    "64": {
+      "chain": 4.533333333333333,
+      "pctree8": 4.833333333333333,
+      "pctree16": 5.166666666666667,
+      "pctree24": 5.5,
+      "pctree32": 5.533333333333333
+    },
+    "128": {
+      "chain": 4.931034482758621,
+      "pctree8": 5,
+      "pctree16": 5.206896551724138,
+      "pctree24": 5.241379310344827,
+      "pctree32": 5.241379310344827
+    }
+  },
+  "mean_accepted": {
+    "chain": 4.432258064516129,
+    "pctree8": 4.554838709677419,
+    "pctree16": 5.006451612903226,
+    "pctree24": 5.290322580645161,
+    "pctree32": 5.348387096774194
+  },
+  "nonmonotone_prefixes": 0,
+  "marginal_histograms": {
+    "8_to_16": {
+      "0": 118,
+      "1": 19,
+      "2": 10,
+      "3": 4,
+      "4": 2,
+      "5": 1,
+      "6": 1
+    },
+    "16_to_24": {
+      "0": 125,
+      "1": 20,
+      "2": 7,
+      "3": 2,
+      "4": 1
+    },
+    "24_to_32": {
+      "0": 147,
+      "1": 7,
+      "2": 1
+    },
+    "8_to_32": {
+      "0": 95,
+      "1": 25,
+      "2": 19,
+      "3": 8,
+      "4": 6,
+      "6": 2
+    }
+  },
+  "groups": [
+    {
+      "group_size": 4,
+      "budget": 32,
+      "uniform_nodes": 8,
+      "allow_chain": false,
+      "groups": 3800,
+      "uniform_accepted": 69130,
+      "oracle_accepted": 69130,
+      "chain_accepted": 67290,
+      "oracle_gain_pct": 0.0,
+      "oracle_vs_chain_pct": 2.734433050973406,
+      "gain_including_one_bonus_pct": 0.0,
+      "mean_gain_per_request": 0.0,
+      "groups_improved_fraction": 0.0,
+      "mean_nodes_per_request": 8.0,
+      "allocation_counts": {
+        "pctree8": 15200
+      }
+    },
+    {
+      "group_size": 4,
+      "budget": 32,
+      "uniform_nodes": 8,
+      "allow_chain": true,
+      "groups": 3800,
+      "uniform_accepted": 69130,
+      "oracle_accepted": 69930,
+      "chain_accepted": 67290,
+      "oracle_gain_pct": 1.1572399826413893,
+      "oracle_vs_chain_pct": 3.923316986179226,
+      "gain_including_one_bonus_pct": 0.9486540969998902,
+      "mean_gain_per_request": 0.05263157894736842,
+      "groups_improved_fraction": 0.1531578947368421,
+      "mean_nodes_per_request": 8.0,
+      "allocation_counts": {
+        "pctree8": 14600,
+        "chain": 600
+      }
+    },
+    {
+      "group_size": 4,
+      "budget": 64,
+      "uniform_nodes": 16,
+      "allow_chain": false,
+      "groups": 3800,
+      "uniform_accepted": 76034,
+      "oracle_accepted": 80291,
+      "chain_accepted": 67290,
+      "oracle_gain_pct": 5.598811058210806,
+      "oracle_vs_chain_pct": 19.32085005201367,
+      "gain_including_one_bonus_pct": 4.666023631540872,
+      "mean_gain_per_request": 0.2800657894736842,
+      "groups_improved_fraction": 0.5942105263157895,
+      "mean_nodes_per_request": 12.414736842105263,
+      "allocation_counts": {
+        "pctree8": 9893,
+        "pctree32": 451,
+        "pctree16": 2677,
+        "pctree24": 2179
+      }
+    },
+    {
+      "group_size": 4,
+      "budget": 64,
+      "uniform_nodes": 16,
+      "allow_chain": true,
+      "groups": 3800,
+      "uniform_accepted": 76034,
+      "oracle_accepted": 80503,
+      "chain_accepted": 67290,
+      "oracle_gain_pct": 5.877633690191231,
+      "oracle_vs_chain_pct": 19.635904294843208,
+      "gain_including_one_bonus_pct": 4.898393142907254,
+      "mean_gain_per_request": 0.29401315789473687,
+      "groups_improved_fraction": 0.605,
+      "mean_nodes_per_request": 12.221578947368421,
+      "allocation_counts": {
+        "pctree8": 9793,
+        "pctree32": 457,
+        "pctree16": 2172,
+        "pctree24": 2239,
+        "chain": 539
+      }
+    },
+    {
+      "group_size": 4,
+      "budget": 96,
+      "uniform_nodes": 24,
+      "allow_chain": false,
+      "groups": 3800,
+      "uniform_accepted": 80384,
+      "oracle_accepted": 81271,
+      "chain_accepted": 67290,
+      "oracle_gain_pct": 1.1034534235668803,
+      "oracle_vs_chain_pct": 20.777232872640816,
+      "gain_including_one_bonus_pct": 0.9279795781720779,
+      "mean_gain_per_request": 0.058355263157894736,
+      "groups_improved_fraction": 0.19710526315789473,
+      "mean_nodes_per_request": 13.25157894736842,
+      "allocation_counts": {
+        "pctree8": 9281,
+        "pctree32": 790,
+        "pctree16": 2650,
+        "pctree24": 2479
+      }
+    },
+    {
+      "group_size": 4,
+      "budget": 96,
+      "uniform_nodes": 24,
+      "allow_chain": true,
+      "groups": 3800,
+      "uniform_accepted": 80384,
+      "oracle_accepted": 81371,
+      "chain_accepted": 67290,
+      "oracle_gain_pct": 1.2278562898089262,
+      "oracle_vs_chain_pct": 20.925843364541528,
+      "gain_including_one_bonus_pct": 1.0325995982591207,
+      "mean_gain_per_request": 0.06493421052631579,
+      "groups_improved_fraction": 0.22052631578947368,
+      "mean_nodes_per_request": 12.987894736842104,
+      "allocation_counts": {
+        "pctree8": 9281,
+        "pctree32": 790,
+        "pctree16": 2149,
+        "pctree24": 2479,
+        "chain": 501
+      }
+    },
+    {
+      "group_size": 4,
+      "budget": 128,
+      "uniform_nodes": 32,
+      "allow_chain": false,
+      "groups": 3800,
+      "uniform_accepted": 81277,
+      "oracle_accepted": 81277,
+      "chain_accepted": 67290,
+      "oracle_gain_pct": 0.0,
+      "oracle_vs_chain_pct": 20.78614950215485,
+      "gain_including_one_bonus_pct": 0.0,
+      "mean_gain_per_request": 0.0,
+      "groups_improved_fraction": 0.0,
+      "mean_nodes_per_request": 13.257894736842106,
+      "allocation_counts": {
+        "pctree8": 9277,
+        "pctree32": 793,
+        "pctree16": 2649,
+        "pctree24": 2481
+      }
+    },
+    {
+      "group_size": 4,
+      "budget": 128,
+      "uniform_nodes": 32,
+      "allow_chain": true,
+      "groups": 3800,
+      "uniform_accepted": 81277,
+      "oracle_accepted": 81377,
+      "chain_accepted": 67290,
+      "oracle_gain_pct": 0.12303603725531964,
+      "oracle_vs_chain_pct": 20.934759994055586,
+      "gain_including_one_bonus_pct": 0.10365164754293499,
+      "mean_gain_per_request": 0.006578947368421052,
+      "groups_improved_fraction": 0.02631578947368421,
+      "mean_nodes_per_request": 12.994736842105263,
+      "allocation_counts": {
+        "pctree8": 9277,
+        "pctree32": 793,
+        "pctree16": 2149,
+        "pctree24": 2481,
+        "chain": 500
+      }
+    },
+    {
+      "group_size": 8,
+      "budget": 64,
+      "uniform_nodes": 8,
+      "allow_chain": false,
+      "groups": 1800,
+      "uniform_accepted": 65160,
+      "oracle_accepted": 65160,
+      "chain_accepted": 63478,
+      "oracle_gain_pct": 0.0,
+      "oracle_vs_chain_pct": 2.6497369167270524,
+      "gain_including_one_bonus_pct": 0.0,
+      "mean_gain_per_request": 0.0,
+      "groups_improved_fraction": 0.0,
+      "mean_nodes_per_request": 8.0,
+      "allocation_counts": {
+        "pctree8": 14400
+      }
+    },
+    {
+      "group_size": 8,
+      "budget": 64,
+      "uniform_nodes": 8,
+      "allow_chain": true,
+      "groups": 1800,
+      "uniform_accepted": 65160,
+      "oracle_accepted": 65950,
+      "chain_accepted": 63478,
+      "oracle_gain_pct": 1.2124002455494276,
+      "oracle_vs_chain_pct": 3.8942625791612784,
+      "gain_including_one_bonus_pct": 0.9929612870789306,
+      "mean_gain_per_request": 0.05486111111111111,
+      "groups_improved_fraction": 0.30277777777777776,
+      "mean_nodes_per_request": 8.0,
+      "allocation_counts": {
+        "pctree8": 13810,
+        "chain": 590
+      }
+    },
+    {
+      "group_size": 8,
+      "budget": 128,
+      "uniform_nodes": 16,
+      "allow_chain": false,
+      "groups": 1800,
+      "uniform_accepted": 71860,
+      "oracle_accepted": 76551,
+      "chain_accepted": 63478,
+      "oracle_gain_pct": 6.5279710548288294,
+      "oracle_vs_chain_pct": 20.594536689876808,
+      "gain_including_one_bonus_pct": 5.438210062601434,
+      "mean_gain_per_request": 0.3257638888888889,
+      "groups_improved_fraction": 0.8138888888888889,
+      "mean_nodes_per_request": 12.985,
+      "allocation_counts": {
+        "pctree8": 8980,
+        "pctree32": 671,
+        "pctree16": 2538,
+        "pctree24": 2211
+      }
+    },
+    {
+      "group_size": 8,
+      "budget": 128,
+      "uniform_nodes": 16,
+      "allow_chain": true,
+      "groups": 1800,
+      "uniform_accepted": 71860,
+      "oracle_accepted": 76728,
+      "chain_accepted": 63478,
+      "oracle_gain_pct": 6.774283328694675,
+      "oracle_vs_chain_pct": 20.873373452219667,
+      "gain_including_one_bonus_pct": 5.6434036633433715,
+      "mean_gain_per_request": 0.33805555555555555,
+      "groups_improved_fraction": 0.8172222222222222,
+      "mean_nodes_per_request": 12.777777777777779,
+      "allocation_counts": {
+        "pctree8": 8915,
+        "pctree32": 684,
+        "pctree16": 2042,
+        "pctree24": 2253,
+        "chain": 506
+      }
+    },
+    {
+      "group_size": 8,
+      "budget": 192,
+      "uniform_nodes": 24,
+      "allow_chain": false,
+      "groups": 1800,
+      "uniform_accepted": 76074,
+      "oracle_accepted": 76953,
+      "chain_accepted": 63478,
+      "oracle_gain_pct": 1.155453900149861,
+      "oracle_vs_chain_pct": 21.22782696367245,
+      "gain_including_one_bonus_pct": 0.9715498375223897,
+      "mean_gain_per_request": 0.06104166666666667,
+      "groups_improved_fraction": 0.3788888888888889,
+      "mean_nodes_per_request": 13.390555555555556,
+      "allocation_counts": {
+        "pctree8": 8676,
+        "pctree32": 779,
+        "pctree16": 2524,
+        "pctree24": 2421
+      }
+    },
+    {
+      "group_size": 8,
+      "budget": 192,
+      "uniform_nodes": 24,
+      "allow_chain": true,
+      "groups": 1800,
+      "uniform_accepted": 76074,
+      "oracle_accepted": 77053,
+      "chain_accepted": 63478,
+      "oracle_gain_pct": 1.2869048557982987,
+      "oracle_vs_chain_pct": 21.385361857651475,
+      "gain_including_one_bonus_pct": 1.0820788292769112,
+      "mean_gain_per_request": 0.06798611111111111,
+      "groups_improved_fraction": 0.4166666666666667,
+      "mean_nodes_per_request": 13.118333333333334,
+      "allocation_counts": {
+        "pctree8": 8676,
+        "pctree32": 779,
+        "pctree16": 2034,
+        "pctree24": 2421,
+        "chain": 490
+      }
+    },
+    {
+      "group_size": 8,
+      "budget": 256,
+      "uniform_nodes": 32,
+      "allow_chain": false,
+      "groups": 1800,
+      "uniform_accepted": 76953,
+      "oracle_accepted": 76953,
+      "chain_accepted": 63478,
+      "oracle_gain_pct": 0.0,
+      "oracle_vs_chain_pct": 21.22782696367245,
+      "gain_including_one_bonus_pct": 0.0,
+      "mean_gain_per_request": 0.0,
+      "groups_improved_fraction": 0.0,
+      "mean_nodes_per_request": 13.390555555555556,
+      "allocation_counts": {
+        "pctree8": 8676,
+        "pctree32": 779,
+        "pctree16": 2524,
+        "pctree24": 2421
+      }
+    },
+    {
+      "group_size": 8,
+      "budget": 256,
+      "uniform_nodes": 32,
+      "allow_chain": true,
+      "groups": 1800,
+      "uniform_accepted": 76953,
+      "oracle_accepted": 77053,
+      "chain_accepted": 63478,
+      "oracle_gain_pct": 0.12994944966409072,
+      "oracle_vs_chain_pct": 21.385361857651475,
+      "gain_including_one_bonus_pct": 0.10946548006085521,
+      "mean_gain_per_request": 0.006944444444444444,
+      "groups_improved_fraction": 0.05555555555555555,
+      "mean_nodes_per_request": 13.118333333333334,
+      "allocation_counts": {
+        "pctree8": 8676,
+        "pctree32": 779,
+        "pctree16": 2034,
+        "pctree24": 2421,
+        "chain": 490
+      }
+    }
+  ],
+  "limitations": [
+    "Synthetic groups use different prompts at equal continuation offsets; not observed co-scheduling.",
+    "100 shuffled partitions reuse prefixes; they are sensitivity analyses, NOT independent samples or confidence intervals.",
+    "Matched prefix and root do not eliminate tree-shape numerical differences.",
+    "Acceptance oracle only; no time/cost oracle, mixed-size scheduling, or measured speedup.",
+    "N includes root; all-chain uses only 8 nodes/request versus higher uniform-tree budgets.",
+    "Cold prefix reconstruction; ignore EOS and count before clipping; not end-to-end generation."
+  ],
+  "strict_sensitivity": {
+    "prefixes": 151,
+    "groups": 3600,
+    "uniform_accepted": 72515,
+    "oracle_accepted": 76548,
+    "chain_accepted": 63937,
+    "gain_pct": 5.561607943184166
+  },
+  "examples": [
+    {
+      "offset": 16,
+      "prompts": [
+        24,
+        16,
+        25,
+        19
+      ],
+      "rows": [
+        {
+          "prompt_index": 24,
+          "offset": 16,
+          "prefix_sha256": "12fd1fd4f460b38f4c61bc344d3d5cfc2f2425e2a526a142f6ddf18728e4e789",
+          "common_first8_output": true,
+          "eos_within_first_verify": false,
+          "chain": 2,
+          "pctree8": 2,
+          "pctree16": 2,
+          "pctree24": 3,
+          "pctree32": 4
+        },
+        {
+          "prompt_index": 16,
+          "offset": 16,
+          "prefix_sha256": "a216620c8f16ba9945484d70a77eae1756ac295a6e1c533ae50c87fba6e127c7",
+          "common_first8_output": true,
+          "eos_within_first_verify": false,
+          "chain": 7,
+          "pctree8": 7,
+          "pctree16": 7,
+          "pctree24": 7,
+          "pctree32": 7
+        },
+        {
+          "prompt_index": 25,
+          "offset": 16,
+          "prefix_sha256": "0cf33894be2fc97f7f23d5651c38e7d5d419968ede085cd6c35d95bd5717bf1e",
+          "common_first8_output": true,
+          "eos_within_first_verify": false,
+          "chain": 3,
+          "pctree8": 3,
+          "pctree16": 3,
+          "pctree24": 6,
+          "pctree32": 6
+        },
+        {
+          "prompt_index": 19,
+          "offset": 16,
+          "prefix_sha256": "efdc4a69c45c45b77d6fb94d04a0c5b36aa8a8330e9e9a6a6538896a0ae3b4f0",
+          "common_first8_output": true,
+          "eos_within_first_verify": false,
+          "chain": 1,
+          "pctree8": 1,
+          "pctree16": 6,
+          "pctree24": 7,
+          "pctree32": 7
+        }
+      ],
+      "baseline": 18,
+      "chain": 13,
+      "accepted": 22,
+      "nodes": 64,
+      "allocation": [
+        "pctree8",
+        "pctree8",
+        "pctree24",
+        "pctree24"
+      ]
+    },
+    {
+      "offset": 16,
+      "prompts": [
+        31,
+        13,
+        21,
+        28
+      ],
+      "rows": [
+        {
+          "prompt_index": 31,
+          "offset": 16,
+          "prefix_sha256": "41465ec657844b53a3a39584bbee5efd3435888aa52be5abd89e9208db9b483e",
+          "common_first8_output": true,
+          "eos_within_first_verify": false,
+          "chain": 6,
+          "pctree8": 6,
+          "pctree16": 6,
+          "pctree24": 6,
+          "pctree32": 6
+        },
+        {
+          "prompt_index": 13,
+          "offset": 16,
+          "prefix_sha256": "a6e7342ac34b42e63e23999232c46985365581c579b0eda74761e1b1c8d32dfb",
+          "common_first8_output": true,
+          "eos_within_first_verify": false,
+          "chain": 3,
+          "pctree8": 4,
+          "pctree16": 6,
+          "pctree24": 6,
+          "pctree32": 6
+        },
+        {
+          "prompt_index": 21,
+          "offset": 16,
+          "prefix_sha256": "08c97b4dcdca9e1ce2c6f9c979106d0fa8c1aace01b3a64bb2fc6223cf8e36a2",
+          "common_first8_output": true,
+          "eos_within_first_verify": false,
+          "chain": 1,
+          "pctree8": 2,
+          "pctree16": 3,
+          "pctree24": 4,
+          "pctree32": 4
+        },
+        {
+          "prompt_index": 28,
+          "offset": 16,
+          "prefix_sha256": "c81756bbce89a92d92567c5757091835e68133e6ce0bbe8646f1d1f5116daae5",
+          "common_first8_output": true,
+          "eos_within_first_verify": false,
+          "chain": 0,
+          "pctree8": 0,
+          "pctree16": 1,
+          "pctree24": 4,
+          "pctree32": 4
+        }
+      ],
+      "baseline": 16,
+      "chain": 10,
+      "accepted": 19,
+      "nodes": 64,
+      "allocation": [
+        "pctree8",
+        "pctree16",
+        "pctree16",
+        "pctree24"
+      ]
+    },
+    {
+      "offset": 16,
+      "prompts": [
+        23,
+        7,
+        11,
+        8
+      ],
+      "rows": [
+        {
+          "prompt_index": 23,
+          "offset": 16,
+          "prefix_sha256": "ed2e0fbf20e95a53b7cff066fc036c3b0c548373dff3dfa526a75ca67b708103",
+          "common_first8_output": true,
+          "eos_within_first_verify": false,
+          "chain": 7,
+          "pctree8": 7,
+          "pctree16": 7,
+          "pctree24": 7,
+          "pctree32": 7
+        },
+        {
+          "prompt_index": 7,
+          "offset": 16,
+          "prefix_sha256": "c1733c941246a6d3026ca2caea45bcfd757e95b55460998998a2be6fe8c17bc4",
+          "common_first8_output": true,
+          "eos_within_first_verify": false,
+          "chain": 1,
+          "pctree8": 3,
+          "pctree16": 3,
+          "pctree24": 4,
+          "pctree32": 4
+        },
+        {
+          "prompt_index": 11,
+          "offset": 16,
+          "prefix_sha256": "01a1e70187a554217f0ba4af544036a7476a96f059e09c246acf4dd02898dfc8",
+          "common_first8_output": true,
+          "eos_within_first_verify": false,
+          "chain": 1,
+          "pctree8": 1,
+          "pctree16": 1,
+          "pctree24": 2,
+          "pctree32": 4
+        },
+        {
+          "prompt_index": 8,
+          "offset": 16,
+          "prefix_sha256": "e5cce119740385350ac718b9c568147dd9637fcd06b099d026413bc41d0027a5",
+          "common_first8_output": true,
+          "eos_within_first_verify": false,
+          "chain": 7,
+          "pctree8": 7,
+          "pctree16": 7,
+          "pctree24": 7,
+          "pctree32": 7
+        }
+      ],
+      "baseline": 18,
+      "chain": 16,
+      "accepted": 21,
+      "nodes": 56,
+      "allocation": [
+        "pctree8",
+        "pctree8",
+        "pctree32",
+        "pctree8"
+      ]
+    },
+    {
+      "offset": 32,
+      "prompts": [
+        18,
+        11,
+        23,
+        20
+      ],
+      "rows": [
+        {
+          "prompt_index": 18,
+          "offset": 32,
+          "prefix_sha256": "39ffe817eefce3333b6963e638e6a74c5fa66731740de21a8920ebefa7df949d",
+          "common_first8_output": true,
+          "eos_within_first_verify": false,
+          "chain": 7,
+          "pctree8": 7,
+          "pctree16": 7,
+          "pctree24": 7,
+          "pctree32": 7
+        },
+        {
+          "prompt_index": 11,
+          "offset": 32,
+          "prefix_sha256": "c2aa729297652fcb2bb54062c6c7fc1ecc80e1f6d00f6faf761d64aa192abd6e",
+          "common_first8_output": true,
+          "eos_within_first_verify": false,
+          "chain": 0,
+          "pctree8": 1,
+          "pctree16": 1,
+          "pctree24": 2,
+          "pctree32": 3
+        },
+        {
+          "prompt_index": 23,
+          "offset": 32,
+          "prefix_sha256": "1c4a0d5ef2c3779e308a5becfebee56358fbbbceaab5265d21bdb1e975b30bc0",
+          "common_first8_output": true,
+          "eos_within_first_verify": false,
+          "chain": 5,
+          "pctree8": 5,
+          "pctree16": 5,
+          "pctree24": 7,
+          "pctree32": 7
+        },
+        {
+          "prompt_index": 20,
+          "offset": 32,
+          "prefix_sha256": "a2e126510baa52def044b180bf99e8e6f88b60ed77312125665158bd5dd3ef7c",
+          "common_first8_output": true,
+          "eos_within_first_verify": false,
+          "chain": 7,
+          "pctree8": 7,
+          "pctree16": 7,
+          "pctree24": 7,
+          "pctree32": 7
+        }
+      ],
+      "baseline": 20,
+      "chain": 19,
+      "accepted": 23,
+      "nodes": 64,
+      "allocation": [
+        "pctree8",
+        "pctree24",
+        "pctree24",
+        "pctree8"
+      ]
+    },
+    {
+      "offset": 0,
+      "prompts": [
+        11,
+        31,
+        7,
+        23
+      ],
+      "rows": [
+        {
+          "prompt_index": 11,
+          "offset": 0,
+          "prefix_sha256": "1a37416220ae1116b4f804d61f5bc8aab9d89dcf4c5aaec04356fa69268f68f9",
+          "common_first8_output": true,
+          "eos_within_first_verify": false,
+          "chain": 2,
+          "pctree8": 2,
+          "pctree16": 4,
+          "pctree24": 6,
+          "pctree32": 6
+        },
+        {
+          "prompt_index": 31,
+          "offset": 0,
+          "prefix_sha256": "dce01301836ad607f281181a98d00f1685867960c7518ac97fea909d511a5b42",
+          "common_first8_output": true,
+          "eos_within_first_verify": false,
+          "chain": 7,
+          "pctree8": 7,
+          "pctree16": 7,
+          "pctree24": 7,
+          "pctree32": 7
+        },
+        {
+          "prompt_index": 7,
+          "offset": 0,
+          "prefix_sha256": "09f4c5e0659909df476173afe0e647a82bb432c4a174ff27cc16e5abff218a17",
+          "common_first8_output": true,
+          "eos_within_first_verify": false,
+          "chain": 3,
+          "pctree8": 3,
+          "pctree16": 4,
+          "pctree24": 5,
+          "pctree32": 5
+        },
+        {
+          "prompt_index": 23,
+          "offset": 0,
+          "prefix_sha256": "a162345124d9d6ab57f1b13c09f1576cb62fc5a643a5269b298f717e0fc3cef4",
+          "common_first8_output": true,
+          "eos_within_first_verify": false,
+          "chain": 3,
+          "pctree8": 3,
+          "pctree16": 7,
+          "pctree24": 7,
+          "pctree32": 7
+        }
+      ],
+      "baseline": 22,
+      "chain": 15,
+      "accepted": 24,
+      "nodes": 64,
+      "allocation": [
+        "pctree24",
+        "pctree8",
+        "pctree16",
+        "pctree16"
+      ]
+    }
+  ]
+}

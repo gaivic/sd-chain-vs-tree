@@ -1,0 +1,43 @@
+[
+  {
+    "batch": 1,
+    "nodes": 24,
+    "prefix_lengths": [
+      0
+    ],
+    "query_heads": 32,
+    "kv_heads": 8,
+    "head_dim": 128,
+    "batch_invariant": "1",
+    "max_abs_error": 0.015625,
+    "mean_abs_error": 0.00034557044273242354,
+    "atol": 0.025,
+    "rtol": 0.025,
+    "cache_unchanged_during_verify": true,
+    "accepted_path_only_commit_exact": true
+  },
+  {
+    "batch": 8,
+    "nodes": 24,
+    "prefix_lengths": [
+      0,
+      1,
+      15,
+      16,
+      31,
+      63,
+      127,
+      255
+    ],
+    "query_heads": 32,
+    "kv_heads": 8,
+    "head_dim": 128,
+    "batch_invariant": "1",
+    "max_abs_error": 0.015625,
+    "mean_abs_error": 0.00024074316024780273,
+    "atol": 0.025,
+    "rtol": 0.025,
+    "cache_unchanged_during_verify": true,
+    "accepted_path_only_commit_exact": true
+  }
+]
