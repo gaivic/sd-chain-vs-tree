@@ -62,6 +62,8 @@ async def run(a):
     config.update(max_model_len=a.max_model_len,max_num_batched_tokens=a.max_batched_tokens,
                   per_request_spec_decode_metrics='none' if a.arm=='ar' else 'detailed')
     if a.profiler!='none':
+        os.environ['SLO_COMPONENT_PROFILE']='1'
+        os.environ['SLO_PROFILE_EVENTS']=str(a.output)+'.component-events'
         # Nsight follows exec/spawn workers; default fork workers were not captured.
         os.environ['VLLM_WORKER_MULTIPROC_METHOD']='spawn'
         config['profiler_config']={'profiler':a.profiler}
