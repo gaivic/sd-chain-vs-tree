@@ -21,7 +21,7 @@ N24/N48, C2/C64, graph-vs-eager, long contexts and independent 200+ prompt workl
 
 ## Profiling interpretation
 
-Nsight Systems traces CUDA, NVTX and OS runtime calls. CPU perf hardware sampling is unavailable in this container. Nsight Compute counters are not assumed available merely because the binary is installed.
+Dedicated profiling uses spawned engine workers so Nsight can follow the worker process; default fork workers were a likely cause of the initial empty capture. Nsight Systems traces CUDA, NVTX and OS runtime calls. CPU perf hardware sampling is unavailable in this container. Nsight Compute counters are not assumed available merely because the binary is installed.
 
 Opt-in ranges label target backbone/LM head, draft backbone/LM head, Markov embedding/bias, combined chain/tree selection, tree packing, acceptance, KV management, and CPU scheduler. Tree expansion and selection remain combined with their calling selection routine; nested head ranges help attribution but do not constitute a completely disjoint decomposition.
 

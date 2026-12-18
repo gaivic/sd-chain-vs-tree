@@ -51,6 +51,8 @@ async def run(a):
     config.update(max_num_batched_tokens=2048,
                   per_request_spec_decode_metrics='none' if a.arm=='ar' else 'detailed')
     if a.profiler!='none':
+        # Nsight follows exec/spawn workers; default fork workers were not captured.
+        os.environ['VLLM_WORKER_MULTIPROC_METHOD']='spawn'
         config['profiler_config']={'profiler':a.profiler}
         if a.profiler=='torch':config['profiler_config'].update(torch_profiler_dir=a.profiler_dir,torch_profiler_with_stack=False)
     hub=Path(os.environ.get('HF_HOME','/workspace/hf_cache'))/'hub'
