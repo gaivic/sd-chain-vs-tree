@@ -37,7 +37,7 @@ def parse():
     p.add_argument('--warmup-cycles',type=int,default=1)
     p.add_argument('--repeat-offset',type=int,default=0)
     p.add_argument('--profiler',choices=['none','cuda','torch'],default='none')
-    p.add_argument('--cuda-graph',action='store_true',help='AR-only diagnostic; separate from eager benchmark')
+    p.add_argument('--cuda-graph',action='store_true',help='AR/Chain diagnostic; separate from eager benchmark')
     p.add_argument('--profiler-dir',type=str,default='')
     a=p.parse_args()
     if not 1<=a.repeats<=10 or not 1<=a.max_tokens<=512 or any(c not in [1,2,4,8,16,32,64] or c>a.engine_capacity for c in a.concurrencies):
@@ -50,11 +50,11 @@ def parse():
 async def run(a):
     config=engine_config(a)
     if a.cuda_graph:
-        if a.arm!='ar':raise ValueError('graph diagnostic currently restricted to AR')
+        if a.arm not in ('ar','chain'):raise ValueError('graph diagnostic supports AR/Chain only')
         config['enforce_eager']=False
         # Isolate decode graph replay from torch.compile/fusion changes.
         config['compilation_config']={'mode':0,'cudagraph_mode':'FULL_DECODE_ONLY',
-            'cudagraph_capture_sizes':[1,2,4,8,16]}
+            'cudagraph_capture_sizes':[r*(8 if a.arm=='chain' else 1) for r in [1,2,4,8,16]]}
     config.update(max_num_batched_tokens=2048,
                   per_request_spec_decode_metrics='none' if a.arm=='ar' else 'detailed')
     if a.profiler!='none':
