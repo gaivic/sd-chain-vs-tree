@@ -1,6 +1,8 @@
 # PCTree：本地實作與驗證
 
-本次工作沒有啟動或租用 GPU。完成完整 PCTree 的 CPU reference，以及針對一個固定 vLLM 實驗分支的建樹補丁。沒有宣稱真實 DSpark checkpoint、高併發 serving 或 Triton GPU kernel 已通過驗證。
+> 本頁紀錄早期 CPU 驗證。後續 GPU 結果請見 [H100 NVL 實驗](../experiments/nvl/README.md)。
+
+完成完整 PCTree 的 CPU reference，以及針對一個固定 vLLM 實驗分支的建樹補丁。沒有宣稱真實 DSpark checkpoint、高併發 serving 或 Triton GPU kernel 已通過驗證。
 
 ## 實作內容
 

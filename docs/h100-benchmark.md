@@ -1,6 +1,6 @@
 # H100 NVL benchmark and profiling pilot
 
-User selected a single H100 NVL (not SXM). All 10 old Pods were confirmed EXITED before renting the new Pod. Existing US-KS-2 network volume is reused. The user stopped the first session and explicitly authorized resuming it. The resumed session hard stop is 2026-12-18 07:16 UTC (Dec 18 02:16 EST); the suite never changes it.
+> Historical eager-mode pilot. See the [NVL study](../experiments/nvl/README.md) for the CUDA Graph experiments.
 
 ## Scope
 

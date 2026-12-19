@@ -1,6 +1,8 @@
 # Pinned vLLM PCTree builder integration
 
-See [local validation and scope](../../docs/pctree-local.md).
+See the [H100 NVL study and reproduction instructions](../../experiments/nvl/README.md) and the earlier [CPU builder checks](../../docs/pctree-local.md). The generated manifest describes the builder patch alone.
+
+The optional [KV commit patch](fused-commit.patch) and [Triton kernel](slo_fused_commit.py) implement the follow-up intervention. The kernel adapts the accepted-path commit in the pinned Apache-2.0 vLLM fork. See [upstream license](upstream/LICENSE).
 
 Upstream: https://github.com/KeyanHu-git/vllm
 

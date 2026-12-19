@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "slo-spark"
 version = "0.1.0"
-description = "CPU reference for fixed-budget latency-aware verification scheduling"
+description = "Chain and tree speculative decoding research with CPU reference implementations"
 requires-python = ">=3.10"
 dependencies = []
 
