@@ -196,7 +196,7 @@ async def run(a):
             print(f'WARMUP c={c}',flush=True);await trial(c,-1,True)
         report['status']='measuring';write_result(a.output,report)
         if a.profiler!='none':
-            if os.environ.get('SLO_PROFILE_EVENTS'):Path(os.environ['SLO_PROFILE_EVENTS']+'.active').touch()
+            if os.environ.get('SLO_PROFILE_EVENTS'):Path('/tmp/'+Path(os.environ['SLO_PROFILE_EVENTS']).name+'.active').touch()
             await engine.start_profile()
         for repeat in range(a.repeat_offset,a.repeat_offset+a.repeats):
             order=list(a.concurrencies)
@@ -208,7 +208,7 @@ async def run(a):
                 print(json.dumps(dict(concurrency=c,repeat=repeat,summary=r['summary'])),flush=True)
         if a.profiler!='none':
             await engine.stop_profile()
-            if os.environ.get('SLO_PROFILE_EVENTS'):Path(os.environ['SLO_PROFILE_EVENTS']+'.active').unlink(missing_ok=True)
+            if os.environ.get('SLO_PROFILE_EVENTS'):Path('/tmp/'+Path(os.environ['SLO_PROFILE_EVENTS']).name+'.active').unlink(missing_ok=True)
         report['status']='complete';write_result(a.output,report)
         print('SWEEP_COMPLETE',flush=True)
     except Exception as e:

@@ -1,0 +1,41 @@
+--- a/vllm/v1/worker/gpu/spec_decode/tree_core.py
++++ b/vllm/v1/worker/gpu/spec_decode/tree_core.py
+@@ -841,6 +841,9 @@
+         commit_path_len = torch.where(
+             prefill_mask, torch.zeros_like(commit_path_len), commit_path_len
+         )
++    import os
++    fused = os.environ.get("SLO_COMMIT_MODE", "original") == "fused"
++    bindings = []
+     mapped_bts: dict[int, torch.Tensor] = {}
+     for group_idx, layer_name, group, attn_impl in tree_attn_layers:
+         layer_meta = (
+@@ -852,13 +855,21 @@
+             if commit_bt is None:
+                 commit_bt = group.map_to_kernel_block_table(block_tables[group_idx])
+                 mapped_bts[id(group)] = commit_bt
+-        attn_impl.commit_accepted_tree_kv(
+-            commit_bt,
+-            input_batch.query_start_loc,
+-            input_batch.seq_lens,
+-            input_batch.spec_tree_path,
+-            commit_path_len,
+-        )
++        if fused:
++            bindings.append((attn_impl._tree_k_scratch, attn_impl._tree_v_scratch,
++                             attn_impl._tree_key_cache_ref, attn_impl._tree_value_cache_ref, commit_bt))
++        else:
++            attn_impl.commit_accepted_tree_kv(
++                commit_bt,
++                input_batch.query_start_loc,
++                input_batch.seq_lens,
++                input_batch.spec_tree_path,
++                commit_path_len,
++            )
++    if fused and bindings:
++        from slo_fused_commit import fused_commit
++        fused_commit(bindings, input_batch.query_start_loc, input_batch.seq_lens,
++                     input_batch.spec_tree_path, commit_path_len)
+     compact_hidden = (
+         None
+         if (

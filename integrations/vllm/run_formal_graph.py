@@ -1,7 +1,7 @@
 """Resumable H100 Graph experiment queue. Never manages Pod lifecycle."""
 import argparse,json,os,subprocess,time,datetime,hashlib
 from pathlib import Path
-p=argparse.ArgumentParser();p.add_argument('--execute',action='store_true');p.add_argument('--root',type=Path,default=Path.cwd());p.add_argument('--wait-pid',type=int);a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--execute',action='store_true');p.add_argument('--root',type=Path,default=Path.cwd());p.add_argument('--wait-pid',type=int);p.add_argument('--priority-profiling',action='store_true');a=p.parse_args()
 root=a.root.resolve();out=root/'run/h100-graph-v2';out.mkdir(parents=True,exist_ok=True)
 py='/workspace/slo-spark/.venv/bin/python';deadline=datetime.datetime.fromisoformat('2026-12-18T13:00:00+00:00').timestamp()
 env=os.environ.copy();env.update(PYTHONPATH=str(root/'vllm')+':'+str(root/'src'),HF_HOME='/workspace/hf_cache',HF_HUB_OFFLINE='1',OMP_NUM_THREADS='8',PYTHONUNBUFFERED='1',VLLM_NO_USAGE_STATS='1',VLLM_BATCH_INVARIANT='0',SLO_COMPONENT_PROFILE='0')
@@ -27,6 +27,7 @@ for context in [512,2048,8192,16384]:
 # Profiling kept separate; component coverage requires manual trace validation.
 for arm,n in [('chain',8),('pctree',8),('pctree',32)]:
  for c in [1,8,16,32]:add(f'exp2-profile-{arm}{n}-c{c}',arm,n,[c],reps=1,tokens=32,corpus=False,profile=True)
+if a.priority_profiling:jobs.sort(key=lambda j:0 if j['profile'] else 1)
 manifest=dict(status='plan',jobs=jobs,remaining_engineering=['Exp3B matched-prefix verification microbenchmark','Graph replay component attribution validation','AR equivalence investigation remains correctness limitation'],hard_stop_utc='2026-12-18T13:00:00Z')
 state=out/'formal-state.json'
 def save():
