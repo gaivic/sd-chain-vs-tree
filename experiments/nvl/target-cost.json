@@ -1,0 +1,325 @@
+{
+  "status": "complete",
+  "kind": "fixed_positions_target_microbenchmark",
+  "model": "Qwen/Qwen3-4B@1cfa9a7208912126459214e8b04321603b3df60c",
+  "gpu": "NVIDIA H100 NVL",
+  "torch": "2.14.0+cu130",
+  "total_positions": 128,
+  "rows": [
+    {
+      "C": 16,
+      "n": 8,
+      "total_positions": 128,
+      "context": 512,
+      "repeat": 0,
+      "gpu_ms_samples": [
+        10.244182586669922,
+        10.261062622070312,
+        10.302803039550781,
+        10.336764526367187,
+        10.339036560058593
+      ],
+      "gpu_ms_median": 10.302803039550781
+    },
+    {
+      "C": 4,
+      "n": 32,
+      "total_positions": 128,
+      "context": 512,
+      "repeat": 0,
+      "gpu_ms_samples": [
+        10.167385864257813,
+        10.184272003173827,
+        10.188950347900391,
+        10.182169342041016,
+        10.188726043701172
+      ],
+      "gpu_ms_median": 10.184272003173827
+    },
+    {
+      "C": 8,
+      "n": 16,
+      "total_positions": 128,
+      "context": 512,
+      "repeat": 0,
+      "gpu_ms_samples": [
+        10.21357421875,
+        10.221814727783203,
+        10.226009368896484,
+        10.227033233642578,
+        10.224134063720703
+      ],
+      "gpu_ms_median": 10.224134063720703
+    },
+    {
+      "C": 8,
+      "n": 16,
+      "total_positions": 128,
+      "context": 512,
+      "repeat": 1,
+      "gpu_ms_samples": [
+        10.222457885742188,
+        10.222553253173828,
+        10.224400329589844,
+        10.220195007324218,
+        10.220671844482421
+      ],
+      "gpu_ms_median": 10.222457885742188
+    },
+    {
+      "C": 4,
+      "n": 32,
+      "total_positions": 128,
+      "context": 512,
+      "repeat": 1,
+      "gpu_ms_samples": [
+        10.187123107910157,
+        10.197593688964844,
+        10.205728149414062,
+        10.196157073974609,
+        10.201020812988281
+      ],
+      "gpu_ms_median": 10.197593688964844
+    },
+    {
+      "C": 16,
+      "n": 8,
+      "total_positions": 128,
+      "context": 512,
+      "repeat": 1,
+      "gpu_ms_samples": [
+        10.256861114501953,
+        10.298047637939453,
+        10.3304931640625,
+        10.339609527587891,
+        10.333087921142578
+      ],
+      "gpu_ms_median": 10.3304931640625
+    },
+    {
+      "C": 16,
+      "n": 8,
+      "total_positions": 128,
+      "context": 512,
+      "repeat": 2,
+      "gpu_ms_samples": [
+        10.260940551757812,
+        10.270722961425781,
+        10.315155029296875,
+        10.33123550415039,
+        10.357625579833984
+      ],
+      "gpu_ms_median": 10.315155029296875
+    },
+    {
+      "C": 4,
+      "n": 32,
+      "total_positions": 128,
+      "context": 512,
+      "repeat": 2,
+      "gpu_ms_samples": [
+        10.236656188964844,
+        10.199523162841796,
+        10.20738525390625,
+        10.206256103515624,
+        10.209046173095704
+      ],
+      "gpu_ms_median": 10.20738525390625
+    },
+    {
+      "C": 8,
+      "n": 16,
+      "total_positions": 128,
+      "context": 512,
+      "repeat": 2,
+      "gpu_ms_samples": [
+        10.221241760253907,
+        10.241580963134766,
+        10.24183349609375,
+        10.240380859375,
+        10.242269134521484
+      ],
+      "gpu_ms_median": 10.241580963134766
+    },
+    {
+      "C": 16,
+      "n": 8,
+      "total_positions": 128,
+      "context": 2048,
+      "repeat": 0,
+      "gpu_ms_samples": [
+        12.80111083984375,
+        12.891644287109376,
+        12.888050842285157,
+        12.851411437988281,
+        12.868630981445312
+      ],
+      "gpu_ms_median": 12.868630981445312
+    },
+    {
+      "C": 4,
+      "n": 32,
+      "total_positions": 128,
+      "context": 2048,
+      "repeat": 0,
+      "gpu_ms_samples": [
+        12.542288208007813,
+        12.501747131347656,
+        12.495378875732422,
+        12.50059814453125,
+        12.496781158447266
+      ],
+      "gpu_ms_median": 12.50059814453125
+    },
+    {
+      "C": 8,
+      "n": 16,
+      "total_positions": 128,
+      "context": 2048,
+      "repeat": 0,
+      "gpu_ms_samples": [
+        12.723001861572266,
+        12.71203842163086,
+        12.700790405273438,
+        12.702006530761718,
+        12.700179290771484
+      ],
+      "gpu_ms_median": 12.702006530761718
+    },
+    {
+      "C": 8,
+      "n": 16,
+      "total_positions": 128,
+      "context": 2048,
+      "repeat": 1,
+      "gpu_ms_samples": [
+        12.691366577148438,
+        12.716108703613282,
+        12.720883178710938,
+        12.69909439086914,
+        12.69681625366211
+      ],
+      "gpu_ms_median": 12.69909439086914
+    },
+    {
+      "C": 4,
+      "n": 32,
+      "total_positions": 128,
+      "context": 2048,
+      "repeat": 1,
+      "gpu_ms_samples": [
+        12.493555450439453,
+        12.485382080078125,
+        12.49906234741211,
+        12.489667510986328,
+        12.490812683105469
+      ],
+      "gpu_ms_median": 12.490812683105469
+    },
+    {
+      "C": 16,
+      "n": 8,
+      "total_positions": 128,
+      "context": 2048,
+      "repeat": 1,
+      "gpu_ms_samples": [
+        12.869255065917969,
+        12.897520446777344,
+        12.896870422363282,
+        12.91239013671875,
+        12.906771850585937
+      ],
+      "gpu_ms_median": 12.897520446777344
+    },
+    {
+      "C": 16,
+      "n": 8,
+      "total_positions": 128,
+      "context": 2048,
+      "repeat": 2,
+      "gpu_ms_samples": [
+        12.832591247558593,
+        12.855101013183594,
+        12.895555114746093,
+        12.871810913085938,
+        12.903779602050781
+      ],
+      "gpu_ms_median": 12.871810913085938
+    },
+    {
+      "C": 4,
+      "n": 32,
+      "total_positions": 128,
+      "context": 2048,
+      "repeat": 2,
+      "gpu_ms_samples": [
+        12.588368225097657,
+        12.51296615600586,
+        12.521849822998046,
+        12.52190704345703,
+        12.519388580322266
+      ],
+      "gpu_ms_median": 12.521849822998046
+    },
+    {
+      "C": 8,
+      "n": 16,
+      "total_positions": 128,
+      "context": 2048,
+      "repeat": 2,
+      "gpu_ms_samples": [
+        12.697760009765625,
+        12.733869171142578,
+        12.728409576416016,
+        12.731600189208985,
+        12.699052429199218
+      ],
+      "gpu_ms_median": 12.728409576416016
+    }
+  ],
+  "checks": [
+    {
+      "C": 16,
+      "n": 8,
+      "context": 512,
+      "attention_max_abs": 0.001953125
+    },
+    {
+      "C": 4,
+      "n": 32,
+      "context": 512,
+      "attention_max_abs": 0.001953125
+    },
+    {
+      "C": 8,
+      "n": 16,
+      "context": 512,
+      "attention_max_abs": 0.001953125
+    },
+    {
+      "C": 16,
+      "n": 8,
+      "context": 2048,
+      "attention_max_abs": 0.0009765625
+    },
+    {
+      "C": 4,
+      "n": 32,
+      "context": 2048,
+      "attention_max_abs": 0.0009765625
+    },
+    {
+      "C": 8,
+      "n": 16,
+      "context": 2048,
+      "attention_max_abs": 0.0009765625
+    }
+  ],
+  "limitations": [
+    "Real target weights and LM head; synthetic identical prefix KV, not real prompt prefill.",
+    "Manual HF target forward with vLLM tree attention; not full vLLM serving execution.",
+    "CUDA Graph replay with CUDA events; no draft, acceptance, scheduler, or KV commit.",
+    "Same prefix values per layer across requests/configurations; topology controlled separately.",
+    "Cannot establish end-to-end throughput, correctness of PCTree decoding, or HBM bandwidth saturation."
+  ]
+}

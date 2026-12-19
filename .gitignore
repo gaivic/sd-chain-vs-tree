@@ -7,3 +7,18 @@ __pycache__/
 results/
 checkpoints/
 third_party/
+
+# Local engine checkouts, experiment output and profiler exports
+/vllm/
+/run/
+/outputs/
+/workload-240.json
+*.nsys-rep
+*.qdrep
+*.sqlite*
+*.ncu-rep
+*.log
+*.component-events*
+.pytest_cache/
+.ruff_cache/
+.DS_Store

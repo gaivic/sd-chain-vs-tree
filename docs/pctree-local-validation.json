@@ -5,7 +5,7 @@
     "torch": "2.16.0",
     "transformers": "4.57.6"
   },
-  "tests_run": 25,
+  "tests_run": 31,
   "failures": 0,
   "errors": 0,
   "skipped": 0,
